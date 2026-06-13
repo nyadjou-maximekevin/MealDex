@@ -1,0 +1,40 @@
+<a routerLink="/chefs" class="btn btn-link mb-3">← Retour</a>
+
+<div *ngIf="chef$ | async as c; else loading" class="row g-4">
+  <div class="col-md-5">
+    <div class="chef-photo-wrapper rounded shadow-sm">
+      <img [src]="c.photo" class="chef-photo" [alt]="c.fullName" />
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+      <h2 class="mb-0">{{ c.fullName }}</h2>
+      <span class="badge bg-dark">{{ c.experienceYears | niveau }}</span>
+    </div>
+
+    <ul class="list-group list-group-flush mb-3">
+      <li class="list-group-item px-0"><strong>Spécialité :</strong> {{ c.speciality }}</li>
+      <li class="list-group-item px-0"><strong>Expérience :</strong> {{ c.experienceYears }} ans</li>
+      <li class="list-group-item px-0" *ngIf="c.signatureDish"><strong>Plat signature :</strong> {{ c.signatureDish }}</li>
+    </ul>
+
+    <div *ngIf="c.bio" class="mb-3">
+      <h5>Biographie</h5>
+      <p class="text-muted" style="white-space: pre-line;">{{ c.bio }}</p>
+    </div>
+
+    <div class="mt-3">
+      <a [routerLink]="['/chef', c.id, 'edit']" class="btn btn-outline-primary btn-sm me-2">
+        ✏️ Modifier
+      </a>
+      <button class="btn btn-outline-danger btn-sm" (click)="onChefDeleted(c.id)">
+        🗑️ Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="text-muted">Chargement…</p>
+</ng-template>

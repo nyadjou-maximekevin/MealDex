@@ -4,10 +4,9 @@ import { MealDetailComponent } from './meal-detail/meal-detail.component';
 import { MealListComponent } from './meal-list/meal-list.component';
 import { DifficultePipe } from '../core/pipes/difficulte.pipe';
 import { RouterModule, Routes } from '@angular/router';
-import { HighlightCardDirective } from './directives/highlight-card.directive';
 import { TronquerPipe } from '../core/pipes/tronquer.pipe';
-import { CopierDirective } from '../core/directives/copier.directive';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SharedModule } from '../shared/shared.module';
 import { MealFormComponent } from './meal-form/meal-form.component';
 import { MealEditComponent } from './meal-edit/meal-edit.component';
 import { MealAddComponent } from './meal-add/meal-add.component';
@@ -25,9 +24,7 @@ const mealsRoutes: Routes = [
     MealListComponent,
     MealDetailComponent,
     DifficultePipe,
-    HighlightCardDirective,
     TronquerPipe,
-    CopierDirective,
     MealFormComponent,
     MealEditComponent,
     MealAddComponent,
@@ -37,6 +34,7 @@ const mealsRoutes: Routes = [
     RouterModule.forChild(mealsRoutes),
     FormsModule,
     ReactiveFormsModule,
+    SharedModule,
   ]
 })
 export class MealsModule { }

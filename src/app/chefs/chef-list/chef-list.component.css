@@ -1,0 +1,44 @@
+.chef-card {
+  cursor: pointer;
+  overflow: hidden;          /* empêche tout débordement hors de la carte */
+  border: none;
+  transition: box-shadow .15s ease;
+}
+
+.chef-card:hover {
+  box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+/* Conteneur image à ratio fixe : toutes les cartes ont la même hauteur d'image */
+.chef-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+
+.chef-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* recadre sans déformer ni déborder */
+  display: block;
+}
+
+.chef-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: .75rem;
+}
+
+.chef-name {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.chef-copy {
+  flex-shrink: 0;
+  margin-left: .5rem;
+}
